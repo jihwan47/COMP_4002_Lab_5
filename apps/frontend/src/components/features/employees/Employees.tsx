@@ -2,6 +2,8 @@ import { useState } from "react";
 import { departmentData } from "../../../data/departments";
 import styles from "../Features.module.css";
 import { Guid } from "guid-typescript";
+import { Show } from "@clerk/react";
+import { LoginPrompt } from "../../common/LoginPrompt";
 
 export function Employees() {
     const [firstNameValue, setFirstNameValue] = useState("");
@@ -91,6 +93,13 @@ export function Employees() {
             <h1>Employees by Department</h1>
             {departmentListElement}
         </section>
+
+        <Show when="signed-in">
+            <LoginPrompt />
+        </Show>
+
+        <Show when="signed-out">
+
         <section className={styles.input}>
             <h2>Add New Employee</h2>
             <form onSubmit={e => {
@@ -141,5 +150,6 @@ export function Employees() {
                 </div>
             </form>
         </section>
+        </Show>
     </>);
 }
