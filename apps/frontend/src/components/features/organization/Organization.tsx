@@ -2,6 +2,8 @@ import { useState } from "react";
 import * as employeeService from "../../../service/employeeService";
 import { AddRoleForm } from "./AddRoleForm";
 import styles from "../Features.module.css";
+import { Show } from "@clerk/react";
+import { LoginPrompt } from "../../common/LoginPrompt";
 
 export function Organization() {
 
@@ -28,6 +30,14 @@ export function Organization() {
             </tbody>
             </table>
         </section>
-        <AddRoleForm onCreated={() => setRolesData(employeeService.getRoles())} />
+
+
+        <Show when="signed-in">
+            <AddRoleForm onCreated={() => setRolesData(employeeService.getRoles())} />
+        </Show>
+
+        <Show when="signed-out">
+            <LoginPrompt />
+        </Show>
     </>);
 }
