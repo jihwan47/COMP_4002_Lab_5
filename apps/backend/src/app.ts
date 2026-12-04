@@ -6,11 +6,17 @@ import departmentRoutes from "./api/v1/routes/departmentRoutes";
 import roleRoutes from "./api/v1/routes/roleRoutes";
 import { errorHandler } from "./api/v1/middleware/errorHandler";
 
+import { clerkMiddleware } from "@clerk/express"
+
 const app = express();
 
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(morgan("dev"));
+
+app.use(clerkMiddleware({
+    authorizedParties: [process.env.Frontend_URL ?? "http://localhost:5173"],
+}));
 
 // test route to check the server is running
 app.get("/", (_req, res) => {
