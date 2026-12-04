@@ -1,0 +1,21 @@
+{
+    // Use the root directory for configuration
+    // any overriding configs defined here
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+      "target": "ES6",
+      "module": "commonjs",
+      "outDir": "./dist",
+      "rootDir": "../..",
+      "baseUrl": "./",
+      "sourceMap": true,
+      "lib": ["ESNext"],
+      "types": ["node", "jest"],
+      "paths": {
+        "@shared/*": ["../../shared/*"],
+        "*": ["*"]
+      }
+    },
+    "include": ["src/**/*", "tests/**/*", "prisma7.config.ts", "prisma7.schema"],
+    "exclude": ["node_modules", "dist"]
+}
